@@ -7,6 +7,15 @@
 
 ### 行情API
 
+在调用行情接口时，请添加get参数，key为AccessKeyId ，value为网页上申请的apikey的accesskey 。
+
+例：
+
+```
+https://api.huobipro.com/market/history/kline?period=1day&size=200&symbol=btcusdt&AccessKeyId=fff-xxx-ssss-kkk
+
+```
+
 #### GET /market/history/kline 获取K线数据
 
 请求参数: 
