@@ -24,7 +24,7 @@ https://api.huobipro.com/market/history/kline?period=1day&size=200&symbol=btcusd
 | ------------ | ----- | ------ | ----- | ----- | ------- |
 | symbol       | true  | string | 交易对  |  | btcusdt, bchbtc, rcneth ...   |
 | period       | true  | string | K线类型 |    | 1min, 5min, 15min, 30min, 60min, 1day, 1mon, 1week, 1year |
-| size | false | integer | 获取数量 | 150 | [1,2000] |
+| size | false | integer | 获取数量 | 150 | [1,1000] |
 
 响应数据: 
 
