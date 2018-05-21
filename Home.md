@@ -2,12 +2,6 @@
 
 支持**所有火币Pro站和HADAX站交易中**的交易对
 
-域名建议：
-
-Pro站：境内服务器建议使用 api.huobipro.com
-
-HADAX站：api.hadax.com
-
 常见问题请参考[FAQ](https://github.com/huobiapi/API-FAQ/wiki)
 
 欢迎有优秀 maker 策略交易量大的用户参与长期做市商项目。如果您的火币账户中有折合大于30BTC资产，请提供以下信息到api_service@huobi.com（做市商项目不支持点卡抵扣、VIP、交易量相关活动以及任何形式的返佣活动）:
