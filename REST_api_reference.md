@@ -784,7 +784,7 @@ list字段说明
 | field-amount      | true  | string | 已成交数量    |     |
 | field-cash-amount | true  | string | 已成交总金额     |      |
 | field-fees        | true  | string | 已成交手续费（买入为币，卖出为钱） |     |
-| finished-at       | false | long   | 最后成交时间    |     |
+| finished-at       | false | long   | 订单变为终结态的时间，不是成交时间，包含“已撤单”状态    |     |
 | id                | true  | long   | 订单ID    |     |
 | price             | true  | string | 订单价格       |     |
 | source            | true  | string | 订单来源   | api |
@@ -888,7 +888,7 @@ list字段说明
 | ----------------- | ----- | ------ | ----------------- | ----  |
 | account-id        | true  | long   | 账户 ID    |     |
 | amount            | true  | string | 订单数量    |   |
-| canceled-at       | false | long   | 订单撤销时间   |    |
+| canceled-at       | false | long   | 接到撤单申请的时间   |    |
 | created-at        | true  | long   | 订单创建时间   |    |
 | field-amount      | true  | string | 已成交数量   |    |
 | field-cash-amount | true  | string | 已成交总金额    |    |
