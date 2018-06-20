@@ -24,9 +24,46 @@ WebSocket Server 发送心跳：
  {"pong": 18212558000}
 ```
 注：返回的数据里面的 `"pong"` 的值为收到的 `"ping"` 的值
-注：WebSocket Client 和 WebSocket Server 建立连接之后，WebSocket Server 每隔 `5s`（这个频率可能会变化） 会向 WebSocket Client 发起一次心跳，WebSocket Client 忽略心跳2次后，WebSocket Server 将会主动断开连接。
+注：WebSocket Client 和 WebSocket Server 建立连接之后，WebSocket Server 每隔 `5s`（这个频率可能会变化） 会向 WebSocket Client 发起一次心跳，WebSocket Client 忽略心跳2次后，WebSocket Server 将会主动断开连接；WebSocket Client发送最近2次心跳message中的其中一个`ping`的值，WebSocket Server都会保持WebSocket连接。
+```
+┌────────┐                         ┌────────┐ 
+│ Client │                         │ Server │
+└───┬────┘                         └───┬────┘
+    │         {"ping": 18212558000}  │
+    │<─────────────────────────────────┤
+    │                                  │ wait 5s
+    │                                  ├───┐
+    │                                  │<──┘
+    │         {"ping": 18212558000}  │
+    │<─────────────────────────────────┤
+    │                                  │
+    │ {"pong": 18212558000}          │
+    ├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄>│
+    │                                  │
+```
+注：WebSocket Client 发送最近2次心跳 message 中的其中一个 `"ping"` 的值，WebSocket Server 都会保持 WebSocket 连接
+```
+┌────────┐                         ┌────────┐ 
+│ Client │                         │ Server │
+└───┬────┘                         └───┬────┘
+    │         {"ping": 1523778470416}  │
+    │<─────────────────────────────────┤
+    │                                  │ wait 5s
+    │                                  ├───┐
+    │                                  │<──┘
+    │         {"ping": 1523778475416}  │
+    │<─────────────────────────────────┤
+    │                                  │ wait 5s
+    │                                  ├───┐
+    │                                  │<──┘
+    │                                  │
+    │                                  │ close WebSocket connection
+    │                                  ├───┐
+    │                                  │<──┘
+    │                                  │
 
-
+```
+注：WebSocket Client 忽略心跳2次后，WebSocket Server 将会主动断开连接。
 WebSocket Client 发送心跳：
 ```
 {"ping": 18212553000}
@@ -47,18 +84,33 @@ WebSocket Server 会返回：
 ```
 注：返回的数据里面的 `"pong"` 的值为收到的 `"ping"` 的值
 
+错误信息返回格式
+```
+{
+  "id": "id generate by client",
+  "status": "error",
+  "err-code": "err-code",
+  "err-msg": "err-message",
+  "ts": 1487152091345
+}
+```
+注：`ts`为错误信息生成的时间戳，单位：毫秒
 ### 5. topic格式
 
 订阅数据和请求数据都要使用 `topic`，`topic` 的语法如下：
 
-| topic 类型      | topic 语法                     | 描述                                       |
-| ------------- | ---------------------------- | ---------------------------------------- |
-| KLine         | market.$symbol.kline.$period | $period 可选值：{ 1min, 5min, 15min, 30min, 60min, 1day, 1mon, 1week, 1year } |
-| Market Depth  | market.$symbol.depth.$type   | $type 可选值：{ step0, step1, step2, step3, step4, step5 } （合并深度0-5）；step0时，不合并深度|
-| Trade Detail  | market.$symbol.trade.detail  |                                          |
-| Market Detail | market.$symbol.detail        |                                          |
+| topic 类型      | topic 语法                    |sub/req     | 描述                                       |
+| ------------- | ---------------------------- | ---------------|------------------------- |
+| KLine         | market.$symbol.kline.$period | sub/req |K线 数据，包含单位时间区间的开盘价、收盘价、最高价、最低价、成交量、成交额、成交笔数等数据 $period 可选值：{ 1min, 5min, 15min, 30min, 60min, 4hour,1day, 1mon, 1week, 1year } |
+| Market Depth  | market.$symbol.depth.$type   | sub/req |盘口深度，按照不同 step 聚合的买一、买二、买三等和卖一、卖二、卖三等数据 $type 可选值：{ step0, step1, step2, step3, step4, step5, percent10 } （合并深度0-5）；step0时，不合并深度|
+| Trade Detail  | market.$symbol.trade.detail  |  sub/req |  成交记录，包含成交价格、成交量、成交方向等信息                                      |
+| Market Detail | market.$symbol.detail        |  sub/req |   最近24小时成交量、成交额、开盘价、收盘价、最高价、最低价、成交笔数等                                     |
+| Market Overview | market.overview  |  sub|   所有交易对的 日K线、最近24小时成交量等信息等                                  |
+| Market Tickers | market.tickers  |  sub|   所有对外公开交易对的 日K线、最近24小时成交量等信息                            |
+| Market Symbols | market.symbols  |  req|  支持的所有交易对以及一些相关的信息                            |
 
-* `$symbol` 为币种，可选值： { ethbtc, ltcbtc, etcbtc, bchbtc...... }
+
+* `$symbol` 为交易对，可选值： { ethbtc, ltcbtc, etcbtc, bchbtc...... }
 * 用户选择“合并深度”时，一定报价精度内的市场挂单将予以合并显示。合并深度仅改变显示方式，不改变实际成交价格。
 
 ### 6. 请求数据(req/rep)
@@ -135,18 +187,39 @@ WebSocket Server 会返回：
 ```
 
 
-### 7. 订阅数据(sub/pub) 
+### 7. 订阅数据(sub)
 
+#### 订阅数据(sub)以及接收订阅数据的大致流程
+```
+┌────────┐                         ┌────────┐ 
+│ Client │                         │ Server │
+└───┬────┘                         └───┬────┘
+    │ {"sub": "topic"}                 │
+    ├─────────────────────────────────>│
+    │                                  │
+    │              {"subbed": "topic"} │
+    │<┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┤
+    │                                  │
+    │        {"tick": "data of topic"} │
+    │<┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┤
+    │                                  │
+    │        {"tick": "data of topic"} │
+    │<┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┤
+    │                                  │
+```
+注：订阅 topic 成功之后，当 topic 对应的数据有更新时，Server 按一定的频率把 topic 对应的新数据推送给 Client
 #### 订阅数据的格式
 
 成功建立和 WebSocket API 的连接之后，向 Server 发送如下格式的数据来订阅数据：
 ```
 {
+   "id": "id generate by client",
   "sub": "topic to sub",
-  "id": "id generate by client"
+  "freq-ms": 1000
 }
 ```
-
+注：`id` 参数是可选的
+注：`freq-ms` 参数是可选的，可选值为 { `1000`, `2000`, `3000`, `4000`, `5000` }，不传 `freq-ms` 时默认为` 0 `也就是有新的数据就马上推送到 Client，`freq-ms` 决定 Server 推送的频率
 **正确订阅的例子**
 
 正确订阅：
@@ -312,5 +385,3 @@ WebSocket Client 订阅数据之后，可以取消订阅，取消订阅之后 We
   "ts": 1494326318809
 }
 ```
-
-
