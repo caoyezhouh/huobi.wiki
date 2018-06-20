@@ -105,10 +105,7 @@ WebSocket Server 会返回：
 | Market Depth  | market.$symbol.depth.$type   | sub/req |盘口深度，按照不同 step 聚合的买一、买二、买三等和卖一、卖二、卖三等数据 $type 可选值：{ step0, step1, step2, step3, step4, step5, percent10 } （合并深度0-5）；step0时，不合并深度|
 | Trade Detail  | market.$symbol.trade.detail  |  sub/req |  成交记录，包含成交价格、成交量、成交方向等信息                                      |
 | Market Detail | market.$symbol.detail        |  sub/req |   最近24小时成交量、成交额、开盘价、收盘价、最高价、最低价、成交笔数等                                     |
-| Market Overview | market.overview  |  sub|   所有交易对的 日K线、最近24小时成交量等信息等                                  |
 | Market Tickers | market.tickers  |  sub|   所有对外公开交易对的 日K线、最近24小时成交量等信息                            |
-| Market Symbols | market.symbols  |  req|  支持的所有交易对以及一些相关的信息                            |
-
 
 * `$symbol` 为交易对，可选值： { ethbtc, ltcbtc, etcbtc, bchbtc...... }
 * 用户选择“合并深度”时，一定报价精度内的市场挂单将予以合并显示。合并深度仅改变显示方式，不改变实际成交价格。
