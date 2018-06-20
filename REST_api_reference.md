@@ -167,7 +167,36 @@ tick 说明:
 }
 
 ```
-
+#### GET /market/tickers 
+```
+{  
+    "status":"ok",
+    "ts":1510885463001,
+    "data":[  
+        {  
+            "open":0.044297,      // 日K线 开盘价
+            "close":0.042178,     // 日K线 收盘价
+            "low":0.040110,       // 日K线 最低价
+            "high":0.045255,      // 日K线 最高价
+            "amount":12880.8510,  // 24小时成交量
+            "count":12838,        // 24小时成交笔数
+            "vol":563.0388715740, // 24小时成交额
+            "symbol":"ethbtc"     // 交易对
+        },
+        {  
+            "open":0.008545,
+            "close":0.008656,
+            "low":0.008088,
+            "high":0.009388,
+            "amount":88056.1860,
+            "count":16077,
+            "vol":771.7975953754,
+            "symbol":"ltcbtc"
+        }
+    ]
+}
+```
+注：当交易对尚未产生成交时，返回的数据里面 `open` `close` `high` `low` `amount` `count` `vol` 的值都为 `null`
 #### GET /market/depth 获取 Market Depth 数据
 
 请求参数:
