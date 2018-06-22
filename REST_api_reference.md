@@ -971,7 +971,7 @@ list字段说明
 | types      | false | string | 查询的订单类型组合，使用','分割   |      | buy-market：市价买, sell-market：市价卖, buy-limit：限价买, sell-limit：限价卖, buy-ioc：IOC买单, sell-ioc：IOC卖单 |
 | start-date | false | string | 查询开始日期, 日期格式yyyy-mm-dd | -61 days     | [-61day, end-date] |
 | end-date   | false | string | 查询结束日期, 日期格式yyyy-mm-dd |   Now   |  [start-date, now]  |
-| from       | false | string | 查询起始 ID    |   maxOrderId   |     |
+| from       | false | string | 查询起始 ID    |   max orderId   |     |
 | direct     | false | string | 查询方向    |   默认next， orderId 由大到小排序   | prev 向前，next 向后   |
 | size       | false | string | 查询记录大小    |   100   | max 100   |
 
