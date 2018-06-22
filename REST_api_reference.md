@@ -973,7 +973,7 @@ list字段说明
 | end-date   | false | string | 查询结束日期, 日期格式yyyy-mm-dd |   Now   |  [start-date, now]  |
 | from       | false | string | 查询起始 ID    |   max orderId   |     |
 | direct     | false | string | 查询方向    |   默认next， orderId 由大到小排序   | prev 向前，next 向后   |
-| size       | false | string | 查询记录大小    |   100   | max 100   |
+| size       | false | string | 查询记录大小    |   100   | <=100  |
 
 响应数据: 
 
