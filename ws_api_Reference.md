@@ -12,7 +12,7 @@
 
 | 参数名称         | 是否必须  | 类型     | 描述                | 默认值   | 取值范围                                     |
 | ------------ | ----- | ------ | ----------------- | ----- | ---------------------------------------- |
-| symbol       | true  | string | 交易对                |       | ethbtc, ltcbtc, etcbtc, bchbtc...... |
+| symbol       | true  | string | 交易对                |       | ethbtc, ltcbtc, etcbtc, bchbtc......以下新的symbol会在生效日当天可以请求：huobi10 - 指数，hb10 - ETF净值 |
 | period       | true  | string | K线周期          |       | 1min, 5min, 15min, 30min, 60min, 1day, 1mon, 1week, 1year |
 
 **正确订阅的例子**
@@ -121,8 +121,21 @@ tick 说明
 
 | 参数名称         | 是否必须  | 类型     | 描述                | 默认值   | 取值范围                                     |
 | ------------ | ----- | ------ | ----------------- | ----- | ---------------------------------------- |
-| symbol       | true  | string | 交易对                |       | btcusdt, ethusdt, ltcusdt, etcusdt, bchusdt, ethbtc, ltcbtc, etcbtc, bchbtc... |
+| symbol       | true  | string | 交易对                |       | btcusdt, ethusdt, ltcusdt, etcusdt, bchusdt, ethbtc, ltcbtc, etcbtc, bchbtc... 以下新的symbol会在生效日当天可以请求：huobi10 - 指数，hb10 - ETF净值|
 | period       | true  | string | K线周期          |       | 1min, 5min, 15min, 30min, 60min, 1day, 1mon, 1week, 1year |
+
+##### 关于ETF请求参数的说明
+
+Symbol|说明
+--|--|
+huobi1o|指数|
+hb20| ETF净值|
+
+其他请求参数`period`,`from`,`to`保持不变。
+
+* 响应结果
+
+响应结果的结构保持不变，唯一的区别是响应结果中的amount, count 和 vol都是0，因为在这里的amount, count 和 vol是交易的相关的 值，而指数和ETF净值没有相应的数据。Houbi10 指数和 Hb10净值每15秒更新一次。 
 
 `[t1, t5]`
 假设有 t1 ~ t5 的K线.
