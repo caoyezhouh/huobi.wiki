@@ -1499,7 +1499,7 @@ Amount| True | Double |- | 成分币数量 |
 
 参数|是否必填 | 数据类型 | 长度 | 说明 | 取值范围 |
 -----------|------------|-----------|------------|----------|--|
-etf_name  | True| String | - | etd基金名称|    hb10  |
+etf_name  | True| String | - | etf基金名称|    hb10  |
 Amount  | True| Int | - | 申购数量  (POST /etf/swap/in) 或 赎回数量 (POST /etf/swap/out) | 申购赎回数量的范围请参照接口GET /etf/swap/config 提供的相应范围 |
 
 *响应结果
