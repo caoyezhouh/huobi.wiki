@@ -1435,3 +1435,20 @@ POST |  /etf/swap/in | 新接口。用户可以通过该接口申购一定数量
 POST |  /etf/swap/out| 新接口。用户可以通过该接口赎回一定数量的 ETF 对应 的成分币。 |
 GET  |  /etf/swap/list| 新接口。用户可以通过该接口取得关于 ETF 申购赎回操 作的明细记录。最多返回 100 条记录。 |
 GET| /market/history/kline (** /quotation/market/history/kline will be retired 30 days after effective date mentioned in the summary) |现有接口。当 symbol 为 hb10 时，用户可获得 hb10 ETF 净值的 K 线，包括 open, high, low, close, amount, count, vol。由于是净值信息，所以 the amount, count and vol 是 会返回 0。HB10 ETF 的净值没 15 秒计算一次。 |
+
+#### 具体接口细节 
+
+##### GET/etf/swap/config
+
+请求参数
+
+参数|是否必填|数据类型|长度|说明|取值范围|
+-----|-----|-----|------|-------|
+etf_name| True | String | etf基金名称 | hb10|
+
+响应结果
+
+参数|是否必填 | 数据类型 | 长度 | 说明 | 取值范围 |
+-----------|------------|-----------|------------|----------|
+purchase_min_amount | True| Int | - | 最小单次申购数量|
+
