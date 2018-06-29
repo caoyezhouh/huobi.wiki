@@ -1434,21 +1434,219 @@ GET | /etf/swap/config |新接口。用户可以通过该接口取得关于 ETF 
 POST |  /etf/swap/in | 新接口。用户可以通过该接口申购一定数量的ETF. |
 POST |  /etf/swap/out| 新接口。用户可以通过该接口赎回一定数量的 ETF 对应 的成分币。 |
 GET  |  /etf/swap/list| 新接口。用户可以通过该接口取得关于 ETF 申购赎回操 作的明细记录。最多返回 100 条记录。 |
-GET| /market/history/kline (** /quotation/market/history/kline will be retired 30 days after effective date mentioned in the summary) |现有接口。当 symbol 为 hb10 时，用户可获得 hb10 ETF 净值的 K 线，包括 open, high, low, close, amount, count, vol。由于是净值信息，所以 the amount, count and vol 是 会返回 0。HB10 ETF 的净值没 15 秒计算一次。 |
+GET| /market/history/kline (** /quotation/market/history/kline will be retired 30 days after effective date mentioned in the summary) |现有接口。当 symbol 为 hb10 时，用户可获得 hb10 ETF 净值的 K 线，包括 open, high, low, close, amount, count, vol。由于是净值信息，所以 the amount, count and vol 是 会返回 0。HB10 ETF 的净值每 15 秒计算一次。 |
 
 #### 具体接口细节 
 
 ##### GET/etf/swap/config
 
-请求参数
+* 请求参数
 
 参数|是否必填|数据类型|长度|说明|取值范围|
------|-----|-----|------|-------|
-etf_name| True | String | etf基金名称 | hb10|
+-----|-----|-----|------|-------|------|
+etf_name| True | String |- | etf基金名称 | hb10|
 
-响应结果
+* 响应结果
 
 参数|是否必填 | 数据类型 | 长度 | 说明 | 取值范围 |
------------|------------|-----------|------------|----------|
-purchase_min_amount | True| Int | - | 最小单次申购数量|
+-----------|------------|-----------|------------|----------|--|
+purchase_min_amount | True| Int | - | 最小单次申购数量|      |
+purchase_max_amount  | False| Int | - | 最大单次申购数量 |      |
+redemption_min_amount  | True| Int | - | 最小单次赎回数量 |      |
+redemption_max_amount  | False| Int | - | 最大单次赎回数量 |      |
+purchase_fee_rate  | True| double | (5,4)  | 申购费率 |      |
+redemption_fee_rate  | True| double | (5,4) | 赎回费率 |      |
+etf_status  | True| Int | - | 申购赎回状态 | 状态： 正常 – 1;  由调仓引起的申购赎回暂停 - 2; 其他原因引起的申购赎回暂停 -3; 申购暂停 - 4; 赎回暂停–  5  |
+unit_price  | True| Array | - | ETF成分信息，包含成分币代码和对应的数量 | 调仓会引起成分信息发生变化  |
+
+unit_price
+
+参数|是否必填|数据类型|长度|说明|
+-----|-----|-----|------|-------|
+Currency| True | String |- | 成分币币种 |
+Amount| True | Double |- | 成分币数量 |
+
+响应示例
+```
+{
+  "code": 200,
+  "data": {
+    "purchase_min_amount": 10000,
+    "purchase_max_amount": 100000,
+    "redemption_min_amount": 10000,
+    "redemption_max_amount": 10000,
+    "purchase_fee_rate": 0.001,
+    "redemption_fee_rate": 0.002,
+    "etf_status":1
+    "unit_price": [
+      {
+        "currency": "eth",
+        "amount": 19.9
+      },
+      {
+        "currency": "btc",
+        "amount": 9.9
+      }
+    ]
+  },
+  "message": null,
+  "success": true
+}
+```
+##### POST /etf/swap/in          
+##### POST /etf/swap/out
+* 请求参数
+
+参数|是否必填 | 数据类型 | 长度 | 说明 | 取值范围 |
+-----------|------------|-----------|------------|----------|--|
+etf_name  | True| String | - | etd基金名称|    hb10  |
+Amount  | True| Int | - | 申购数量  (POST /etf/swap/in) 或 赎回数量 (POST /etf/swap/out) | 申购赎回数量的范围请参照接口GET /etf/swap/config 提供的相应范围 |
+
+*响应结果
+
+参数|是否必填 | 数据类型 | 长度 | 说明 | 取值范围 |
+-----------|------------|-----------|------------|----------|--|
+Code | True| Int | - | 结果返回码|   请参照返回码解释表 |
+Data | True|   | - |  |     |
+Message | True|   | - |  |     |
+Success | True| Boolean | - | 请求是否成功|  Ture or false |
+
+*响应示例
+```
+{
+    "code": 200,
+    "data": null,
+    "message": null,
+    "success": true
+}
+```
+
+*返回码解释表
+
+返回码|说明|
+--|--|
+200|正常|
+10404|基金代码不正确或不存在|
+13403|账户余额不足|
+13404|基金调整中，不能申购赎回|
+13405|因配置项问题基金不可申购赎回|
+|13406|非API调用，请求被拒绝
+|13410|API签名错误
+|13500|系统错误
+|13601|调仓期：暂停申购赎回
+|13603|其他原因，暂停申购和赎回
+|13604|暂停申购
+|13605|暂停赎回
+|13606|申购或赎回的基金份额超过规定范围
+
+GET/etf/list
+*请求数据
+
+参数|是否必填 | 数据类型 | 长度 | 说明 | 取值范围 |
+-----------|------------|-----------|------------|----------|--|
+etf_name | True| String | - | etf基金名称|   hb10 |
+Offset | True|  Int | - | 开始位置 | >=0. 比如，当offset=0, 开始位置就 是最新的这一条记录。 |
+Limit | True|  Int  | - |最大返回记录条数|  >0 and <=100  |
+
+*响应结果
+
+参数|是否必填 | 数据类型 | 长度 | 说明 | 取值范围 |
+-----------|------------|-----------|------------|----------|--|
+Id | True| Long | - |操作ID |     |
+gmt_created | True| Long | - |操作时间（毫秒） |     |
+Currency | True| String | - |基金名称 |     |
+Amount | True| Double | - |基金数量 |     |
+Type | True| Int | - |操作类型 |    申购-1；赎回-2 |
+Status | True| Int | - |操作结果状态 |     成功-2|
+Detail | True| Detail[] | - |详情 |     |
+
+Detail
+
+参数|是否必填|数据类型|长度|说明|
+-----|-----|-----|------|-------|
+used_ currency_list| Ture| Currency[]| -| 换出的资产列表。如果是申购，该参数包括的是用于申购的成分币详情。如果是赎回，该参数则是用于赎回的基金详情。|
+rate|Ture| double| -|费率|
+fee|Ture| double| -|实际收取的手续费|
+point_card_amount| Ture| double|-|用点卡折扣的手续费|
+obtain_ currency_list| Ture| Currency[]| -|换回的资产列表。如果是申购，该参数包括的是用 于赎回的基金详情。如果是赎回，该参数则是用于 申购的成分币详情。 |
+
+Currency
+
+参数|是否必填|数据类型|长度|说明|
+-----|-----|-----|------|-------|
+Currency| True | String |- | 成分币名称或基金名称 |
+Amount| True | Double |- | 数量 |
+
+*响应示例
+```
+{
+  "code": 200,
+  "data": [
+    {
+      "id": 112222,
+      "gmt_created": 1528855872323,
+      "currency": "hb10",
+      "amount": 11.5,
+      "type": 1,
+      "status": 2,
+      "detail": {
+        "used_ currency_list": [
+          {
+            "currency": "btc",
+            "amount": 0.666
+          },
+          {
+            "currency": "eth",
+            "amount": 0.666
+          }
+        ],
+        "rate": 0.002,
+        "fee": 100.11,
+        "point_card_amount":1.0,
+        "obtain_ currency_list": [
+          {
+            "currency": "hb10",
+            "amount": 1000
+          }
+        ]
+      }
+    },
+    {
+      "id": 112223,
+      "gmt_created": 1528855872323,
+      "currency": "hb10",
+      "amount": 11.5,
+      "type": 2,
+      "status": 1,
+      "detail": {
+        "used_ currency_list": [
+          {
+            "currency": "btc",
+            "amount": 0.666
+          },
+          {
+            "currency": "eth",
+            "amount": 0.666
+          }
+        ],
+        "rate": 0.002,
+        "fee": 100.11,
+        "point_card_amount":1.0,
+        "obtain_ currency_list": [
+          {
+            "currency": "hb10",
+            "amount": 1000
+          }
+        ]
+      }
+    }
+  ],
+  "message": null,
+  "success": true
+}
+```
+
+
+
+
 
