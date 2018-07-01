@@ -1421,24 +1421,24 @@ list字段说明
     ]
 }
 ```
-### 新增ETF接口
+## 新增ETF接口
 #### 变更背景
 
-ETF 的市场价格和其成分资产的价值偏差为市场参与方提供了套利的机会。因此继 HB10 ETF 的交易之后， ETF 的申购和赎回也将开 放。本次的变更主要是为用户提供通过接口参与 ETF 申购和赎回的能力。
+ETF 的市场价格和其成分资产的价值偏差为市场参与方提供了套利的机会。因此继 HB10 ETF 的交易之后， ETF 的换入和换出也将开放。本次的变更主要是为用户提供通过接口参与 ETF 换入和换出的能力。
 
 #### 变更内容
 
 Method | API |  Description|
 -------|------|---------|
-GET | /etf/swap/config |新接口。用户可以通过该接口取得关于 ETF 申购赎回的 基本信息，包括一次申购最小量，一次申购最大量，一 次赎回最小量，一次赎回最大量，申购费率，赎回费 率，最新 ETF 申购赎回状态，以及 ETF 的成分结构。 |
-POST |  /etf/swap/in | 新接口。用户可以通过该接口申购一定数量的ETF. |
-POST |  /etf/swap/out| 新接口。用户可以通过该接口赎回一定数量的 ETF 对应 的成分币。 |
-GET  |  /etf/swap/list| 新接口。用户可以通过该接口取得关于 ETF 申购赎回操 作的明细记录。最多返回 100 条记录。 |
+GET | /etf/swap/config |新接口。用户可以通过该接口取得关于 ETF 换入换出的 基本信息，包括一次换入最小量，一次换入最大量，一 次换出最小量，一次换出最大量，换入费率，换出费 率，最新 ETF 换入换出状态，以及 ETF 的成分结构。 |
+POST |  /etf/swap/in | 新接口。用户可以通过该接口换入一定数量的ETF. |
+POST |  /etf/swap/out| 新接口。用户可以通过该接口换出一定数量的 ETF 对应 的成分币。 |
+GET  |  /etf/swap/list| 新接口。用户可以通过该接口取得关于 ETF 换入换出操 作的明细记录。最多返回 100 条记录。 |
 GET| /market/history/kline (** /quotation/market/history/kline will be retired 30 days after effective date mentioned in the summary) |现有接口。当 symbol 为 hb10 时，用户可获得 hb10 ETF 净值的 K 线，包括 open, high, low, close, amount, count, vol。由于是净值信息，所以 the amount, count and vol 是 会返回 0。HB10 ETF 的净值每 15 秒计算一次。 |
 
 #### 具体接口细节 
 
-##### GET/etf/swap/config
+#### POST GET/etf/swap/config
 
 * 请求参数
 
@@ -1450,21 +1450,21 @@ etf_name| True | String |- | etf基金名称 | hb10|
 
 参数|是否必填 | 数据类型 | 长度 | 说明 | 取值范围 |
 -----------|------------|-----------|------------|----------|--|
-purchase_min_amount | True| Int | - | 最小单次申购数量|      |
-purchase_max_amount  | False| Int | - | 最大单次申购数量 |      |
-redemption_min_amount  | True| Int | - | 最小单次赎回数量 |      |
-redemption_max_amount  | False| Int | - | 最大单次赎回数量 |      |
-purchase_fee_rate  | True| double | (5,4)  | 申购费率 |      |
-redemption_fee_rate  | True| double | (5,4) | 赎回费率 |      |
-etf_status  | True| Int | - | 申购赎回状态 | 状态： 正常 – 1;  由调仓引起的申购赎回暂停 - 2; 其他原因引起的申购赎回暂停 -3; 申购暂停 - 4; 赎回暂停–  5  |
+purchase_min_amount | True| Int | - | 最小单次换入数量|      |
+purchase_max_amount  | False| Int | - | 最大单次换入数量 |      |
+redemption_min_amount  | True| Int | - | 最小单次换出数量 |      |
+redemption_max_amount  | False| Int | - | 最大单次换出数量 |      |
+purchase_fee_rate  | True| double | (5,4)  | 换入费率 |      |
+redemption_fee_rate  | True| double | (5,4) | 换出费率 |      |
+etf_status  | True| Int | - | 换入换出状态 | 状态： 正常 – 1;  由调仓引起的换入换出暂停 - 2; 其他原因引起的换入换出暂停 -3; 换入暂停 - 4; 换出暂停–  5  |
 unit_price  | True| Array | - | ETF成分信息，包含成分币代码和对应的数量 | 调仓会引起成分信息发生变化  |
 
 unit_price
 
 参数|是否必填|数据类型|长度|说明|
 -----|-----|-----|------|-------|
-Currency| True | String |- | 成分币币种 |
-Amount| True | Double |- | 成分币数量 |
+currency| True | String |- | 成分币币种 |
+amount| True | Double |- | 成分币数量 |
 
 响应示例
 ```
@@ -1493,23 +1493,23 @@ Amount| True | Double |- | 成分币数量 |
   "success": true
 }
 ```
-##### POST /etf/swap/in          
-##### POST /etf/swap/out
+#### POST /etf/swap/in          
+#### POST /etf/swap/out
 * 请求参数
 
 参数|是否必填 | 数据类型 | 长度 | 说明 | 取值范围 |
 -----------|------------|-----------|------------|----------|--|
 etf_name  | True| String | - | etf基金名称|    hb10  |
-Amount  | True| Int | - | 申购数量  (POST /etf/swap/in) 或 赎回数量 (POST /etf/swap/out) | 申购赎回数量的范围请参照接口GET /etf/swap/config 提供的相应范围 |
+amount  | True| Int | - | 换入数量  (POST /etf/swap/in) 或 换出数量 (POST /etf/swap/out) | 换入换出数量的范围请参照接口GET /etf/swap/config 提供的相应范围 |
 
 *响应结果
 
 参数|是否必填 | 数据类型 | 长度 | 说明 | 取值范围 |
 -----------|------------|-----------|------------|----------|--|
-Code | True| Int | - | 结果返回码|   请参照返回码解释表 |
-Data | True|   | - |  |     |
-Message | True|   | - |  |     |
-Success | True| Boolean | - | 请求是否成功|  Ture or false |
+code | True| Int | - | 结果返回码|   请参照返回码解释表 |
+data | True|   | - |  |     |
+message | True|   | - |  |     |
+success | True| Boolean | - | 请求是否成功|  Ture or false |
 
 *响应示例
 ```
@@ -1528,54 +1528,54 @@ Success | True| Boolean | - | 请求是否成功|  Ture or false |
 200|正常|
 10404|基金代码不正确或不存在|
 13403|账户余额不足|
-13404|基金调整中，不能申购赎回|
-13405|因配置项问题基金不可申购赎回|
+13404|基金调整中，不能换入换出|
+13405|因配置项问题基金不可换入换出|
 |13406|非API调用，请求被拒绝
 |13410|API签名错误
 |13500|系统错误
-|13601|调仓期：暂停申购赎回
-|13603|其他原因，暂停申购和赎回
-|13604|暂停申购
-|13605|暂停赎回
-|13606|申购或赎回的基金份额超过规定范围
+|13601|调仓期：暂停换入换出
+|13603|其他原因，暂停换入和换出
+|13604|暂停换入
+|13605|暂停换出
+|13606|换入或换出的基金份额超过规定范围
 
-GET/etf/list
+#### GET /etf/list
 *请求数据
 
 参数|是否必填 | 数据类型 | 长度 | 说明 | 取值范围 |
 -----------|------------|-----------|------------|----------|--|
 etf_name | True| String | - | etf基金名称|   hb10 |
-Offset | True|  Int | - | 开始位置 | >=0. 比如，当offset=0, 开始位置就 是最新的这一条记录。 |
-Limit | True|  Int  | - |最大返回记录条数|  >0 and <=100  |
+offset | True|  Int | - | 开始位置 | >=0. 比如，当offset=0, 开始位置就 是最新的这一条记录。 |
+limit | True|  Int  | - |最大返回记录条数|  >0 and <=100  |
 
 *响应结果
 
 参数|是否必填 | 数据类型 | 长度 | 说明 | 取值范围 |
 -----------|------------|-----------|------------|----------|--|
-Id | True| Long | - |操作ID |     |
+id | True| Long | - |操作ID |     |
 gmt_created | True| Long | - |操作时间（毫秒） |     |
-Currency | True| String | - |基金名称 |     |
-Amount | True| Double | - |基金数量 |     |
-Type | True| Int | - |操作类型 |    申购-1；赎回-2 |
-Status | True| Int | - |操作结果状态 |     成功-2|
-Detail | True| Detail[] | - |详情 |     |
+currency | True| String | - |基金名称 |     |
+amount | True| Double | - |基金数量 |     |
+type | True| Int | - |操作类型 |    换入-1；换出-2 |
+status | True| Int | - |操作结果状态 |     成功-2|
+detail | True| Detail[] | - |详情 |     |
 
 Detail
 
 参数|是否必填|数据类型|长度|说明|
 -----|-----|-----|------|-------|
-used_ currency_list| Ture| Currency[]| -| 换出的资产列表。如果是申购，该参数包括的是用于申购的成分币详情。如果是赎回，该参数则是用于赎回的基金详情。|
+used_ currency_list| Ture| Currency[]| -| 换出的资产列表。如果是换入，该参数包括的是用于换入的成分币详情。如果是换出，该参数则是用于换出的基金详情。|
 rate|Ture| double| -|费率|
 fee|Ture| double| -|实际收取的手续费|
 point_card_amount| Ture| double|-|用点卡折扣的手续费|
-obtain_ currency_list| Ture| Currency[]| -|换回的资产列表。如果是申购，该参数包括的是用 于赎回的基金详情。如果是赎回，该参数则是用于 申购的成分币详情。 |
+obtain_ currency_list| Ture| Currency[]| -|换回的资产列表。如果是换入，该参数包括的是用 于换出的基金详情。如果是换出，该参数则是用于 换入的成分币详情。 |
 
 Currency
 
 参数|是否必填|数据类型|长度|说明|
 -----|-----|-----|------|-------|
-Currency| True | String |- | 成分币名称或基金名称 |
-Amount| True | Double |- | 数量 |
+currency| True | String |- | 成分币名称或基金名称 |
+amount| True | Double |- | 数量 |
 
 *响应示例
 ```
