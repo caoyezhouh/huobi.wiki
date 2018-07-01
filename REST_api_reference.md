@@ -1438,7 +1438,7 @@ GET| /market/history/kline (** /quotation/market/history/kline will be retired 3
 
 #### 具体接口细节 
 
-#### GET/etf/swap/config
+#### GET /etf/swap/config
 
 * 请求参数
 
