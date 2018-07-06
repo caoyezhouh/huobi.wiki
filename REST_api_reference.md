@@ -699,7 +699,7 @@ list字段说明
 | price      | false | string | 下单价格，市价单不传该参数   |      |       |
 | source     | false | string | 订单来源    | api，如果使用借贷资产交易，请填写‘margin-api’ |    |
 | symbol     | true  | string | 交易对    |      | btcusdt, bchbtc, rcneth ...   |
-| type       | true  | string | 订单类型    |    | buy-market：市价买, sell-market：市价卖, buy-limit：限价买, sell-limit：限价卖, buy-ioc：IOC买单, sell-ioc：IOC卖单|
+| type       | true  | string | 订单类型    |    | buy-market：市价买, sell-market：市价卖, buy-limit：限价买, sell-limit：限价卖, buy-ioc：IOC买单, sell-ioc：IOC卖单, buy-limit-maker：maker限价买, sell-limit-maker：maker限价卖|
 
 响应数据:
 
