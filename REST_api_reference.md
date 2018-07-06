@@ -737,7 +737,7 @@ list字段说明
 }
 ```
 
-####  GET /v1/orders/openOrders 获取所有当前帐号下未成交订单
+####  GET /v1/order/openOrders 获取所有当前帐号下未成交订单
 
 ####  请求参数: 
 
