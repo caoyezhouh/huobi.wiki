@@ -866,8 +866,8 @@ list字段说明
 | -------- | ---- | ------ | ------------ | ---- | ---- |
 | account-id | true  | string | 账户ID     |     |      |
 | symbol     | false | string | 交易对     |      |   单个交易对字符串，缺省将返回所有符合条件尚未成交订单  |
-| account-id | false | string | 主动交易方向 |      |   “buy”或“sell”，缺省将返回所有符合条件尚未成交订单   |
-| account-id | false | int | 所需返回记录数  |  100 |   [0,100]   |
+| side | false | string | 主动交易方向 |      |   “buy”或“sell”，缺省将返回所有符合条件尚未成交订单   |
+| size | false | int | 所需返回记录数  |  100 |   [0,100]   |
 
 响应数据: 
 
