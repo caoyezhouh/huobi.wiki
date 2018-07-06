@@ -722,7 +722,7 @@ list字段说明
 
 #### 请求响应例子:
 
-```
+```json
 /* POST /v1/order/orders/place {
    "account-id": "100009",
    "amount": "10.1",
@@ -737,6 +737,57 @@ list字段说明
 }
 ```
 
+####  GET /v1/orders/openOrders 获取所有当前帐号下未成交订单
+
+####  请求参数: 
+
+`“account_id” 和 “symbol” 需同时指定或者二者都不指定。如果二者都不指定，返回最多500条尚未成交订单，按订单号降序排列。`
+| 参数名称     | 是否必须 | 类型     | 描述           | 默认值  | 取值范围 |
+| -------- | ---- | ------ | ------------ | ---- | ---- |
+| account_id | true | string | 账号ID |      |      |
+| symbol | true | string | 交易对 |      |   单个交易对字符串，缺省将返回所有符合条件尚未成交订单   |
+| side | false | string | 主动交易方向 |      |   “buy”或者“sell”，缺省将返回所有符合条件尚未成交订单   |
+| size | false | int | 所需返回记录数 |   10   |    [0,500]  |
+
+####  响应数据: 
+
+| 参数名称 | 是否必须 | 数据类型   | 描述    | 取值范围 |
+| ---- | ---- | ------ | ----- | ---- |
+| id | true | long | 订单号 |  |
+| symbol| true | string | 交易对 |     |
+| price | true | string | 下单价格 |    |
+| createdAt | true | int | 下单时间（毫秒） |  Unix时间戳  |
+| type | true | string | 订单类型 |  buy-market, sell-market, buy-limit, sell-limit, buy-ioc, sell-ioc  |
+| filledAmount | true | string | 下单时间（毫秒） |  对于非“部分成交”订单，此字段为 0  |
+| filledCashAmount | true | string | 已成交部分的订单价格(=已成交单量x下单价格) |  对于非“部分成交”订单，此字段为 0  |
+| filledFees | true | string | 已成交部分所收取手续费 |  对于非“部分成交”订单，此字段为 0  |
+| source | true | string | 订单来源 |  sys, web, api, app  |
+| state | true | string | 此订单状态 |  submitted（已提交）, partial-filled（部分成交）, cancelling（正在取消）  |
+
+####  响应示例:
+
+```json
+/* GET /v1/orders/openOrders */
+{
+  "status": "ok",
+  "data": [
+    {
+      "id": 5454937,
+      "symbol": "ethusdt",
+      "account-id": 30925,
+      "amount": "1.000000000000000000",
+      "price": "0.453000000000000000",
+      "created-at": 1530604762277,
+      "type": "sell-limit",
+      "filled-amount": "0.0",
+      "filled-cash-amount": "0.0",
+      "filled-fees": "0.0",
+      "source": "web",
+      "state": "submitted"
+    }
+  ]
+}
+```
 
 ####  POST /v1/order/orders/{order-id}/submitcancel  申请撤销一个订单请求
 
@@ -778,7 +829,7 @@ list字段说明
 
 请求响应例子:
 
-```
+```json
 /* POST /v1/order/orders/batchcancel */
 {
   "order-ids": [
@@ -806,6 +857,38 @@ list字段说明
 }
 ```
 
+####  POST  /v1/order/batchCancelOpenOrders  批量取消符合条件的订单
+
+请求参数: 
+
+| 参数名称     | 是否必须 | 类型     | 描述           | 默认值  | 取值范围 |
+| -------- | ---- | ------ | ------------ | ---- | ---- |
+| account-id | true  | string | 账户ID     |     |      |
+| symbol     | false | string | 交易对     |      |   单个交易对字符串，缺省将返回所有符合条件尚未成交订单  |
+| account-id | false | string | 主动交易方向 |      |   “buy”或“sell”，缺省将返回所有符合条件尚未成交订单   |
+| account-id | false | int | 所需返回记录数  |  100 |   [0,100]   |
+
+响应数据: 
+
+| 参数名称 | 是否必须 | 数据类型   | 描述    | 取值范围 |
+| ---- | ---- | ------ | ----- | ---- |
+| success-count | true | int | 成功取消的订单数 |     |
+| failed-count | true | int | 取消失败的订单数 |     |
+| next-id | true | long | 下一个符合取消条件的订单号 |    |
+
+####  响应示例:
+
+```json
+/* GET /v1/order/batchCancelOpenOrders */
+{
+  "status": "ok",
+  "data": {
+    "success-count": 2,
+    "failed-count": 0,
+    "next-id": 5454600
+  }
+}
+```
 
 ####  GET /v1/order/orders/{order-id} 查询某个订单详情
 
