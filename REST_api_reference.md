@@ -690,7 +690,7 @@ list字段说明
 #### POST /v1/order/orders/place Pro站下单
 #### POST /v1/hadax/order/orders/place HADAX站下单
 
-请求参数
+#### 请求参数
 
 | 参数名称   | 是否必须  | 类型     | 描述    | 默认值  | 取值范围    |
 | ----- | ----- | ------ | --------  | ---- | -------  |
@@ -699,15 +699,28 @@ list字段说明
 | price      | false | string | 下单价格，市价单不传该参数   |      |       |
 | source     | false | string | 订单来源    | api，如果使用借贷资产交易，请填写‘margin-api’ |    |
 | symbol     | true  | string | 交易对    |      | btcusdt, bchbtc, rcneth ...   |
-| type       | true  | string | 订单类型    |    | buy-market：市价买, sell-market：市价卖, buy-limit：限价买, sell-limit：限价卖, buy-ioc：IOC买单, sell-ioc：IOC卖单, buy-limit-maker：maker限价买, sell-limit-maker：maker限价卖|
+| type       | true  | string | 订单类型    |    | buy-market：市价买, sell-market：市价卖, buy-limit：限价买, sell-limit：限价卖, buy-ioc：IOC买单, sell-ioc：IOC卖单, buy-limit-maker, sell-limit-maker(详细说明见下)|
 
-响应数据:
+**buy-limit-maker**
+
+当“下单价格”>=“市场最高卖出价”，订单提交后，系统将拒绝接受此订单；
+
+当“下单价格”<“市场最高卖出价”，提交成功后，此订单将被系统接受。
+
+**sell-limit-maker**
+
+当“下单价格”<=“市场最高买入价”，订单提交后，系统将拒绝接受此订单；
+
+当“下单价格”>“市场最高买入价”，提交成功后，此订单将被系统接受。
+
+
+#### 响应数据:
 
 | 参数名称 | 是否必须 | 数据类型 | 描述   | 取值范围 |
 | ---- | ---- | ---- | ---- | ---- |
 | data | false | string | 订单ID  |      |
 
-请求响应例子:
+#### 请求响应例子:
 
 ```
 /* POST /v1/order/orders/place {
