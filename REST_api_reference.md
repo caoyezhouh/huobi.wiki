@@ -757,11 +757,11 @@ list字段说明
 | id | true | long | 订单号 |  |
 | symbol| true | string | 交易对 |     |
 | price | true | string | 下单价格 |    |
-| createdAt | true | int | 下单时间（毫秒） |  Unix时间戳  |
+| created-at | true | int | 下单时间（毫秒） |  Unix时间戳  |
 | type | true | string | 订单类型 |  buy-market, sell-market, buy-limit, sell-limit, buy-ioc, sell-ioc  |
-| filledAmount | true | string | 下单时间（毫秒） |  对于非“部分成交”订单，此字段为 0  |
-| filledCashAmount | true | string | 已成交部分的订单价格(=已成交单量x下单价格) |  对于非“部分成交”订单，此字段为 0  |
-| filledFees | true | string | 已成交部分所收取手续费 |  对于非“部分成交”订单，此字段为 0  |
+| filled-amount | true | string | 下单时间（毫秒） |  对于非“部分成交”订单，此字段为 0  |
+| filled-cash-amount | true | string | 已成交部分的订单价格(=已成交单量x下单价格) |  对于非“部分成交”订单，此字段为 0  |
+| filled-fees | true | string | 已成交部分所收取手续费 |  对于非“部分成交”订单，此字段为 0  |
 | source | true | string | 订单来源 |  sys, web, api, app  |
 | state | true | string | 此订单状态 |  submitted（已提交）, partial-filled（部分成交）, cancelling（正在取消）  |
 
