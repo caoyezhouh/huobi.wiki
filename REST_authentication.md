@@ -118,7 +118,8 @@ b0xxxxxx-c6xxxxxx-94xxxxxx-dxxxx
 
 将3.2计算得到的Signature 和Private Key传入加密哈希函数进行计算，得到的计算结果进行Base64编码得到最终的PrivateSignature 
 
-4. API请求时包含Signature 和 PrivateSignature参数
+### 4. API请求时包含Signature 和 PrivateSignature参数
+
  将Section 3 得到Signature 和PrivateSignature先进行URI编码成为URL查询字符串（URL query string），然后添加到 API 请求中.
 
 基于安全考虑，除行情API 外的 API 请求都必须进行签名运算。一个合法的请求由以下几部分组成：
