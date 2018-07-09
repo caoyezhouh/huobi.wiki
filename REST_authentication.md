@@ -4,7 +4,7 @@
 
 ### 变更生效日期：2018年7月9日 14:00:00 （GMT+8 北京时间）
 
-### 变更过渡期至：2018年7月23日 23:59:59 （GMT+8 北京时间）
+### 变更过渡期：2018年7月23日 23:59:59 （GMT+8 北京时间）
 
 ## 当前状态
 目前关于apikey申请和修改，请在“账户 - API管理”页面进行相关操作。其中AccessKey为API 访问密钥，SecretKey为用户对请求进行签名的密钥（仅申请时可见）。在对有验签要求的API发出请求时，需包括Signature参数。Pro站和HADAX站apikey通用。
@@ -158,38 +158,34 @@ b0xxxxxx-c6xxxxxx-94xxxxxx-dxxxx
 http://api.huobi.pro/v1/account/accounts?AccessKeyId=f70d805f-2467cb8a-3d40d7bd-a50f7&SignatureMethod=HmacSHA256&SignatureVersion=2&Timestamp=2018-07-05T08:26:22&Signature=85WuwICm8gypsc5a/qTvWBs2EaKzNevscan4IH9P5v4=&PrivateSignature=ybFd+VTwfX6SPP92hbwnjGpycW6und6lbHdPeW1PJV5necpj1sn7+iTxxbTeF+SZG1fdc3uMQ/JRw8UumG0e/g==
 ```
 
-### 响应码说明
+#### 响应码说明
 
-|错误代码|英文说明|中文说明|类型|
-
-|500|System error|系统错误|M|
-
+| 错误代码 | 英文说明 | 中文说明 | 类型 |
+| ------- | ----- | ---- | ---- |
+| 500 | System error | 系统错误 | M |
 |502	|Parameter error	|参数错误	|M|
-
 |12001	|Invalid submission time or incorrect time format	|无效的提交时间，或时间格式错误	|M|
-
 |12002	|Incorrect signature version	|错误的签名版本	|M|
-
 |12003	|Incorrect signature method	|错误的签名方法	|M|
-
 |12004	|API key has expired	|API Key已经过期	|M|
-
 |12005	|Incorrect IP address	|ip地址错误	|M|
-
 |12006	|Submission time is required	|提交时间不能为空	|M|
-
 |12007	|Incorrect Access key	|Access key错误	|M|
-
 |12008	|Verification failure	|校验失败	|M|
-
 |12009	|Abnormal user status	|用户状态不正常	|M|
-
 |12010	|Incorrect Private Key signature	|Private Key签名错误	|M|
-
 |12011	|Incorrect Public key	|Public key错误	|M|
 
---响应示例
-{"status":"error","err-code":"api-signature-not-valid","err-msg":"Signature not valid: Invalid submission time or incorrect time format [无效的提交时间，或时间格式错误]","data":null}
+#### 响应示例
+
+```json
+{
+    "status":"error",
+    "err-code":"api-signature-not-valid",
+    "err-msg":"Signature not valid: Invalid submission time or incorrect time format [无效的提交时间，或时间格式错误]",
+    "data":null
+}
+```
 
 ### APPENDIX DEMO
 
