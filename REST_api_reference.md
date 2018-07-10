@@ -24,7 +24,7 @@ https://api.huobipro.com/market/history/kline?period=1day&size=200&symbol=btcusd
 | ------------ | ----- | ------ | ----- | ----- | ------- |
 | symbol       | true  | string | 交易对  |  | btcusdt, bchbtc, rcneth ...   |
 | period       | true  | string | K线类型 |    | 1min, 5min, 15min, 30min, 60min, 1day, 1mon, 1week, 1year |
-| size | false | integer | 获取数量 | 150 | [1,1000] |
+| size | false | integer | 获取数量 | 150 | [1,2000] |
 
 响应数据: 
 
@@ -1531,7 +1531,7 @@ GET | /etf/swap/config |新接口。用户可以通过该接口取得关于 ETF 
 POST |  /etf/swap/in | 新接口。用户可以通过该接口换入一定数量的ETF. |
 POST |  /etf/swap/out| 新接口。用户可以通过该接口换出一定数量的 ETF 对应 的成分币。 |
 GET  |  /etf/swap/list| 新接口。用户可以通过该接口取得关于 ETF 换入换出操 作的明细记录。最多返回 100 条记录。 |
-GET| /market/history/kline (** /quotation/market/history/kline will be retired 30 days after effective date mentioned in the summary) |现有接口。当 symbol 为 hb10 时，用户可获得 hb10 ETF 净值的 K 线，包括 open, high, low, close, amount, count, vol。由于是净值信息，所以 the amount, count and vol 是 会返回 0。HB10 ETF 的净值每 15 秒计算一次。 |
+GET| / /quotation/market/history/kline |现有接口。当 symbol 为 hb10 时，用户可获得 hb10 ETF 净值的 K 线，包括 open, high, low, close, amount, vol。由于是净值信息，所以 the amount 和 vol 是 会返回 0。HB10 ETF 的净值每 15 秒计算一次。 |
 
 #### 具体接口细节 
 
