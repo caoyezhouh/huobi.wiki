@@ -1748,7 +1748,7 @@ amount| True | Double |- | 数量 |
 
 | 参数名称 | 是否必须  | 类型     | 描述  | 默认值   | 取值范围  |
 | ------------ | ----- | ------ | ----- | ----- | ------- |
-| symbol       | true  | string | 交易对  |  | btcusdt, bchbtc, rcneth ...   |
+| symbol       | true  | string | ETF名称  |  | hb10   |
 | period       | true  | string | K线类型 |    | 1min, 5min, 15min, 30min, 60min, 1day, 1mon, 1week, 1year |
 | limit | false | integer | 获取数量 |  | [1,2000] |
 
@@ -1781,17 +1781,16 @@ data 说明:
 
 ```json
 {
-  "status": "ok",
-  "ch": "market.btcusdt.kline.1day",
-  "ts": 1499223904680,
+  "code": 200,
+  "success": "True",
   "data": [
 {
     "id": 1499184000,
     "amount": 0,
-    "open": 1935.2000,
-    "close": 1879.0000,
-    "low": 1856.0000,
-    "high": 1940.0000,
+    "open": 0.7694,
+    "close": 0.769,
+    "low": 0.769,
+    "high": 0.7694,
     "vol": 0
   },
 ...
