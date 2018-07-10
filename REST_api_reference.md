@@ -1531,7 +1531,7 @@ GET | /etf/swap/config |新接口。用户可以通过该接口取得关于 ETF 
 POST |  /etf/swap/in | 新接口。用户可以通过该接口换入一定数量的ETF. |
 POST |  /etf/swap/out| 新接口。用户可以通过该接口换出一定数量的 ETF 对应 的成分币。 |
 GET  |  /etf/swap/list| 新接口。用户可以通过该接口取得关于 ETF 换入换出操 作的明细记录。最多返回 100 条记录。 |
-GET| / /quotation/market/history/kline |现有接口。当 symbol 为 hb10 时，用户可获得 hb10 ETF 净值的 K 线，包括 open, high, low, close, amount, vol。由于是净值信息，所以 the amount 和 vol 是 会返回 0。HB10 ETF 的净值每 15 秒计算一次。 |
+GET  |  /quotation/market/history/kline |现有接口。当 symbol 为 hb10 时，用户可获得 hb10 ETF 净值的 K 线，包括 open, high, low, close, amount, vol。由于是净值信息，所以 the amount 和 vol 是 会返回 0。HB10 ETF 的净值每 15 秒计算一次。 |
 
 #### 具体接口细节 
 
@@ -1742,7 +1742,61 @@ amount| True | Double |- | 数量 |
   "success": true
 }
 ```
+#### GET /quotation/market/history/kline 获取ETF净值
 
+请求参数: 
+
+| 参数名称 | 是否必须  | 类型     | 描述  | 默认值   | 取值范围  |
+| ------------ | ----- | ------ | ----- | ----- | ------- |
+| symbol       | true  | string | 交易对  |  | btcusdt, bchbtc, rcneth ...   |
+| period       | true  | string | K线类型 |    | 1min, 5min, 15min, 30min, 60min, 1day, 1mon, 1week, 1year |
+| limit | false | integer | 获取数量 |  | [1,2000] |
+
+响应数据: 
+
+| 参数名称   | 是否必须 | 数据类型   | 描述   | 取值范围   |
+| ------ | ---- | ------ | ----------- | ------ |
+| status | true | string | 请求处理结果    | "ok" , "error" |
+| ts     | true | number | 响应生成时间点，单位：毫秒  |    |
+| tick   | true | object | KLine 数据   |      |
+| ch     | true | string | 数据所属的 channel，格式： market.$symbol.kline.$period |    |
+
+data 说明: 
+
+```
+  "data": [
+{
+    "id": K线id,
+    "amount": 成交量（净值时=0）,
+    "open": 开盘价,
+    "close": 收盘价,当K线为最晚的一根时，是最新成交价
+    "low": 最低价,
+    "high": 最高价,
+    "vol": 成交额（净值时=0）
+  }
+]
+```
+
+请求响应示例: 
+
+```json
+{
+  "status": "ok",
+  "ch": "market.btcusdt.kline.1day",
+  "ts": 1499223904680,
+  "data": [
+{
+    "id": 1499184000,
+    "amount": 0,
+    "open": 1935.2000,
+    "close": 1879.0000,
+    "low": 1856.0000,
+    "high": 1940.0000,
+    "vol": 0
+  },
+...
+]
+}
 
 
 
