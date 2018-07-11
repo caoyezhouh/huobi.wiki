@@ -17,8 +17,8 @@
 | 交易品种信息       | [GET /v1/common/symbols](#get-v1commonsymbols-查询pro站支持的所有交易对及精度)  | GET | 交易品种的计价货币和报价精度  |N |
 | 交易品种信息       | [GET /v1/common/currencys](#get-v1commoncurrencys-查询pro站支持的所有币种)  | GET | 交易币种列表  |N |
 | 系统信息       | [GET /v1/common/timestamp](#get-v1commontimestamp-查询系统当前时间)  | GET | 查询当前系统时间  |N |
-|账户信息	|[GET /v1/account/accounts](#get-v1accountaccounts-查询当前用户的所有账户即account-idpro站和hadax-accou)|	GET| 查询用户的所有账户状态| Y|
-|账户信息	|[GET /v1/account/accounts/{account-id}/balance](#get-v1accountaccountsaccount-idbalance-查询pro站指定账户的)|GET|	查询指定账户余额	|Y|
+|账户信息	|[GET /v1/account/accounts](#get-v1accountaccounts)|	GET| 查询用户的所有账户状态| Y|
+|账户信息	|[GET /v1/account/accounts/{account-id}/balance](#get-v1accountaccountsaccount-idbalance-查询pro站指定账户的余额)|GET|	查询指定账户余额	|Y|
 |交易	|[POST/v1/order/orders/place](#post-v1orderordersplace-pro站下单)|POST|	下单	|Y|
 |交易	|[POST/v1/order/orders/{order-id}/submitcancel](#post-v1orderordersorder-idsubmitcancel--申请撤销一个订单请求)|POST|	按order-id撤销一个订单	|Y|
 |交易	|[POST /v1/order/orders/batchcancel](#post-v1orderordersbatchcancel-批量撤销订单)|POST|	按order_id, 批量撤销订单（up to 50)	|Y|
@@ -617,7 +617,8 @@ currency list
 
 ### 用户资产API
 
-####  GET /v1/account/accounts 查询当前用户的所有账户(即account-id)，Pro站和HADAX account-id通用
+####  GET /v1/account/accounts 
+#### 查询当前用户的所有账户(即account-id)，Pro站和HADAX account-id通用
 
 请求参数:
 
